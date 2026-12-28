@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.4.3
+- Upgrade to [Language Client 12](https://github.com/Microsoft/vscode-languageserver-node), LSP Protocol 3.18.7.
+
 ## 0.4.2
 - Remove leftover support for `rubyfmt` (check [Formatto](https://marketplace.visualstudio.com/items?itemName=damolinx.formatto)).
 - Fix: Handle folding regions that extend to end-of-file.
@@ -14,7 +17,7 @@
 - Upgrade minimum VS Code version to 1.125.
 
 ## 0.4.0
-- Upgrade to [Language Client 10](https://github.com/Microsoft/vscode-languageserver-node)
+- Upgrade to [Language Client 10](https://github.com/Microsoft/vscode-languageserver-node), LSP Protocol 3.18.4.
 
 ## 0.3.36
 - Rename **Apply all package import/export fixes for this file** to **Apply all package import/export fixes for file** to match Sorbet's actions.

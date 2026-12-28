@@ -5,7 +5,7 @@
   "author": "damolinx",
   "publisher": "damolinx",
   "license": "Apache-2.0",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "icon": "icon.png",
   "repository": {
     "type": "git",
@@ -374,18 +374,19 @@
     ]
   },
   "scripts": {
-    "compile": "npm run ts:check-types && npm run ts:compile",
+    "audit": "npm audit --omit=dev",
+    "compile": "npm run ts:compile",
     "lint": "eslint \"src/**/*.ts\" --fix",
     "test": "node ./out/test/runTest.js",
     "ts:check-types": "tsc --noEmit",
     "ts:compile": "tsc -p ./",
     "ts:watch": "tsc -w -p ./",
     "vsce-package": "vsce package",
-    "vscode:prepublish": "npm run ts:check-types && node esbuild.mjs --production",
+    "vscode:prepublish": "npm run audit && npm run ts:check-types && node esbuild.mjs --production",
     "watch": "npm run ts:watch"
   },
   "dependencies": {
-    "vscode-languageclient": "^10"
+    "vscode-languageclient": "12"
   },
   "devDependencies": {
     "@eslint/js": "^9",
@@ -402,19 +403,24 @@
     "eslint": "^9",
     "eslint-plugin-import": "^2",
     "eslint-plugin-prettier": "^5",
-    "glob": "^11.1",
-    "mocha": "^11",
+    "glob": "^14.0.6",
+    "mocha": "^12",
     "prettier": "^3",
     "sinon": "^21",
     "typescript": "^6",
     "typescript-eslint": "^8",
-    "vscode-languageserver": "^10"
+    "vscode-languageserver": "^11"
   },
   "overrides": {
-    "brace-expansion": "^5.0.7",
+    "brace-expansion": "^5.0.9",
     "diff": "^8.0.3",
+    "glob": "^14.0.6",
     "js-yaml": "^4.1.1",
     "serialize-javascript": "^7.0.2",
     "uuid": "^14.0.0"
+  },
+  "allowScripts": {
+    "esbuild": false,
+    "@vscode/vsce-sign": false
   }
 }
